@@ -1,7 +1,8 @@
-import diaryData from "../data/diaryentries.json" with { type: "json" };
+import diaries from "../data/entries.ts";
+import type { DiaryEntry } from "../types.ts";
 
-function getEntries() {
-  return diaryData;
+function getEntries(): DiaryEntry[] {
+  return diaries;
 }
 
 function addDiary() {
