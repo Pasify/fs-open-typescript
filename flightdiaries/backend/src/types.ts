@@ -8,3 +8,4 @@ export interface DiaryEntry {
   visibility: Visibility;
   comment?: string;
 }
+export type NonSensitiveDiaryEntries = Omit<DiaryEntry, "comment">;

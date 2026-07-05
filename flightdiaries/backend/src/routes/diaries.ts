@@ -1,9 +1,10 @@
-import express from "express";
+import express, { type Response } from "express";
 import diaryServices from "../services/dairyService.ts";
+import type { NonSensitiveDiaryEntries } from "../types.ts";
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  const data = diaryServices.getEntries();
+router.get("/", (req, res: Response<NonSensitiveDiaryEntries[]>) => {
+  const data = diaryServices.getNonSensitiveEntries();
   res.send(data);
   //   res.send(`Hello from the diaries route!, fetching all diaries!`);
 });
