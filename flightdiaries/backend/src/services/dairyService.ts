@@ -13,8 +13,13 @@ function addDiary() {
   return null;
 }
 
+function findById(id: number): DiaryEntry | undefined {
+  const entry = diaries.find((diary) => diary.id === id);
+  return entry;
+}
 export default {
   getEntries,
   addDiary,
   getNonSensitiveEntries,
+  findById,
 };
