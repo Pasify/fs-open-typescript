@@ -1,5 +1,9 @@
 import diaries from "../data/entries.ts";
-import type { DiaryEntry, NonSensitiveDiaryEntries } from "../types.ts";
+import type {
+  DiaryEntry,
+  NewDiaryEntry,
+  NonSensitiveDiaryEntries,
+} from "../types.ts";
 
 function getEntries(): DiaryEntry[] {
   return diaries;
@@ -9,8 +13,13 @@ function getNonSensitiveEntries(): NonSensitiveDiaryEntries[] {
   return diaries.map(({ comment, ...rest }) => rest);
 }
 
-function addDiary() {
-  return null;
+function addDiary(entry: NewDiaryEntry): DiaryEntry {
+  const newDiaryEntry = {
+    id: Math.max(...diaries.map((d) => d.id)) + 1,
+    ...entry,
+  };
+  diaries.push(newDiaryEntry);
+  return newDiaryEntry;
 }
 
 function findById(id: number): DiaryEntry | undefined {

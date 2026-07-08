@@ -9,8 +9,17 @@ router.get("/", (req, res: Response<NonSensitiveDiaryEntries[]>) => {
   //   res.send(`Hello from the diaries route!, fetching all diaries!`);
 });
 
-router.post("/", (_, res) => {
+router.post("/", (req, res) => {
   res.send(`saving a new diary entry!`);
+  const { date, weather, visbility, comment } = req.body;
+
+  const addedEntry = diaryServices.addDiary({
+    date,
+    weather,
+    visbility,
+    comment,
+  });
+  res.json(addedEntry);
 });
 
 router.get("/:id", (req, res) => {
