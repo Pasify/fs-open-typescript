@@ -13,4 +13,13 @@ export interface Patient {
   occupation: string;
 }
 
+//gender
+export const Gender = {
+  Male: "male",
+  Female: "female",
+  Other: "other",
+} as const;
+export type Gender = (typeof Gender)[keyof typeof Gender];
+
 export type NonSensitivePatientData = Omit<Patient, "ssn">;
+export type NewPatientEntry = Omit<Patient, "id">;
