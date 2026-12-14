@@ -1,6 +1,7 @@
 import express, { type Response } from "express";
 import diaryServices from "../services/dairyService.ts";
 import type { NonSensitiveDiaryEntries } from "../types.ts";
+import parseNewDiaryEntry from "../utils.ts";
 const router = express.Router();
 
 router.get("/", (req, res: Response<NonSensitiveDiaryEntries[]>) => {
@@ -10,16 +11,18 @@ router.get("/", (req, res: Response<NonSensitiveDiaryEntries[]>) => {
 });
 
 router.post("/", (req, res) => {
-  res.send(`saving a new diary entry!`);
-  const { date, weather, visbility, comment } = req.body;
+  try {
+    const newDiaryEntry = parseNewDiaryEntry(req.body);
 
-  const addedEntry = diaryServices.addDiary({
-    date,
-    weather,
-    visbility,
-    comment,
-  });
-  res.json(addedEntry);
+    const addedEntry = diaryServices.addDiary(newDiaryEntry);
+    res.json(addedEntry);
+  } catch (error: unknown) {
+    let errorMessage = "something went wrong";
+    if (error instanceof Error) {
+      errorMessage += `Error: ${error.message}`;
+    }
+    res.status(400).send(errorMessage);
+  }
 });
 
 router.get("/:id", (req, res) => {

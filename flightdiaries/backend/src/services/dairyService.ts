@@ -1,9 +1,11 @@
-import diaries from "../data/entries.ts";
+import diaryData from "../data/entries.ts";
 import type {
   DiaryEntry,
   NewDiaryEntry,
   NonSensitiveDiaryEntries,
 } from "../types.ts";
+
+const diaries: DiaryEntry[] = diaryData;
 
 function getEntries(): DiaryEntry[] {
   return diaries;
@@ -23,7 +25,7 @@ function addDiary(entry: NewDiaryEntry): DiaryEntry {
 }
 
 function findById(id: number): DiaryEntry | undefined {
-  const entry = diaries.find((diary) => diary.id === id);
+  const entry = diaryData.find((diary) => diary.id === id);
   return entry;
 }
 export default {
